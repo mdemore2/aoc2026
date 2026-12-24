@@ -1,9 +1,9 @@
 # Advent of Code 2026
 
-Python solutions to Part One of the 12-day 2026 event, one directory and commit per day. Each day's `solve.py` reads the puzzle input from standard input and prints the answer:
+Python solutions to Part One of the 12-day 2026 event, one directory and commit per day. Each day's `solution.py` reads the puzzle input from standard input and prints the answer:
 
 ```sh
-python day01/solve.py < day01/input.txt
+python day01/solution.py < day01/input.txt
 python -m unittest discover -s day01
 ```
 

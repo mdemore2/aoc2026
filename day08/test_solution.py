@@ -1,6 +1,7 @@
 """Part One examples and boundary tests for Day 8."""
 
 import unittest
+import tracemalloc
 
 from solution import solve
 
@@ -22,6 +23,17 @@ class Day08Tests(unittest.TestCase):
     def test_invalid_start(self):
         with self.assertRaisesRegex(ValueError, "must be positive"):
             solve("Seed: abcde\nPassword start: 0\nPassword length: 3\n")
+
+    def test_one_late_character_uses_bounded_memory(self):
+        tracemalloc.start()
+        try:
+            self.assertEqual(
+                solve("Seed: aaaaa\nPassword start: 2000000\nPassword length: 1\n"), "a"
+            )
+            _, peak = tracemalloc.get_traced_memory()
+            self.assertLess(peak, 2_000_000)
+        finally:
+            tracemalloc.stop()
 
     def test_too_short_seed_for_requested_position(self):
         with self.assertRaisesRegex(ValueError, "too short"):

@@ -1,5 +1,6 @@
 """Advent of Code 2026 Day 8, Part One: extract the snail-code password."""
 
+from bisect import bisect_right
 import re
 import sys
 
@@ -24,14 +25,21 @@ def solve(text: str) -> str:
         raise ValueError("Password start and length must be positive")
 
     end = first - 1 + count
-    code = list(seed[1])
-    step = 1
-    while len(code) < end:
-        if len(code) < 2 * step - 1:
+    seed_text = seed[1]
+    lengths = [len(seed_text)]
+    while lengths[-1] < end:
+        step = len(lengths)
+        if lengths[-1] < 2 * step - 1:
             raise ValueError("Seed is too short to extend this far")
-        code.extend(reversed(code[step - 1 : 2 * step - 1]))
-        step += 1
-    return "".join(code[first - 1 : end])
+        lengths.append(lengths[-1] + step)
+
+    def letter(index: int) -> str:
+        while index >= len(seed_text):
+            step = bisect_right(lengths, index)
+            index = 2 * step - 2 - (index - lengths[step - 1])
+        return seed_text[index]
+
+    return "".join(letter(index) for index in range(first - 1, end))
 
 
 if __name__ == "__main__":

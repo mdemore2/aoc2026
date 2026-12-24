@@ -149,8 +149,11 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
-# Environments
+# Environments and private puzzle input
 .env
+.env.*
+!.env.example
+**/input.txt
 .envrc
 .venv
 env/

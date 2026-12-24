@@ -30,6 +30,9 @@ class MicrowaveTests(unittest.TestCase):
     def test_zero_multiplier_and_division_do_not_add_values(self):
         self.assertEqual(solve("[*3] [/2] [bksp]"), 0)
 
+    def test_replacement_preserves_displayed_leading_zeroes(self):
+        self.assertEqual(solve("[10] [1->0] [0->2]"), 126120)
+
     def test_malformed_button_rejected(self):
         with self.assertRaises(ValueError):
             solve("[3] [oops]")

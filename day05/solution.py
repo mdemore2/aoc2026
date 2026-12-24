@@ -30,30 +30,30 @@ def _buttons(text: str) -> list[tuple[str, str, str]]:
     return buttons
 
 
-def _press(value: int, button: tuple[str, str, str]) -> int:
+def _press(value: str, button: tuple[str, str, str]) -> str:
     kind, a, b = button
     if kind == "append":
-        return int((str(value) if value else "") + a)
+        return ("" if value == "0" else value) + a
     if kind == "*":
-        return value * int(a)
+        return str(int(value) * int(a))
     if kind == "/":
-        return value // int(a)
+        return str(int(value) // int(a))
     if kind == "replace":
-        return int(str(value).replace(a, b))
+        return value.replace(a, b)
     if kind == "oct":
-        return int(format(value, "o"))
-    return value // 10  # bksp
+        return format(int(value), "o")
+    return value[:-1] or "0"  # bksp
 
 
 def solve(text: str) -> int:
     """Sum distinct values reachable in zero through three button presses."""
     buttons = _buttons(text)
-    reached = {0}
-    frontier = {0}
+    reached = {"0"}
+    frontier = {"0"}
     for _ in range(3):
         frontier = {_press(value, button) for value in frontier for button in buttons}
         reached.update(frontier)
-    return sum(reached)
+    return sum({int(value) for value in reached})
 
 
 if __name__ == "__main__":
